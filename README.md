@@ -17,13 +17,13 @@ Des extras en hôtellerie-restauration. Chaque mission est servie sous cloche.
 
 ## Fichiers
 - `index.html` : la page
-- `core.css`, `core.js` : le moteur commun à alca et P. (ressorts, panneaux, thèmes, sons)
+- `core.css`, `core.js` : le moteur commun à alca et toki (ressorts, panneaux, thèmes, sons)
 - `app.css`, `app.js` : les écrans de l'application
 - `donnees.js` : les missions d'exemple
 - `compte.js` : connexion, profil, photo
+- `admin.js` : outils d'administration
 - `equipe.js` : amis, messages et tablée (candidature groupée)
 - `qr.js` : QR codes, compilé depuis `src3d/`
-- `tuto.js` : le tuto d'ouverture
 - `art.js` : les illustrations
 - `alca3d.js` : la 3D, compilée depuis `src3d/`
 - `fonts/` : Montserrat Alternates

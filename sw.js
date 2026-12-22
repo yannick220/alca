@@ -1,43 +1,6 @@
-const CACHE_NAME = 'alca-v5';
-const CORE_FILES = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './logo.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-    ))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        return response;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') return caches.match('./index.html');
-        return Response.error();
-      });
-    })
-  );
-});
+/* Réseau d'abord : une mise à jour en ligne s'affiche dès l'ouverture suivante. Cache en secours, hors ligne. */
+const CACHE='alca-v6',FILES=["./", "./index.html", "./core.css", "./core.js", "./art.js", "./app.css", "./app.js", "./manifest.webmanifest", "./fonts/ma-500.woff2", "./fonts/ma-600.woff2", "./fonts/ma-700.woff2", "./fonts/ma-800.woff2", "./fonts/ma-900.woff2", "./logo.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE&&n.startsWith('alca-')).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(fetch(r,r.mode==='navigate'?{}:{cache:'no-cache'}).then(x=>{if(x.ok){const c=x.clone();caches.open(CACHE).then(k=>k.put(r,c))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))))});

@@ -7,7 +7,6 @@ Des extras en hôtellerie-restauration. Chaque mission est servie sous cloche.
 - Bas : ça m'intéresse
 - Haut : écarter
 - Toucher : ouvrir la fiche
-- Logo : trois touches ouvrent l'administration (comptes de démo)
 
 ## Organisation
 - En haut à gauche : profil, camarades et réglages
@@ -20,16 +19,15 @@ Des extras en hôtellerie-restauration. Chaque mission est servie sous cloche.
 - `index.html` : la page
 - `core.css`, `core.js` : le moteur commun à alca et P. (ressorts, panneaux, thèmes, sons)
 - `app.css`, `app.js` : les écrans de l'application
-- `donnees.js` : les exemples
+- `donnees.js` : les missions d'exemple
 - `compte.js` : connexion, profil, photo
-- `equipe.js` : camarades et tablée (candidature groupée)
+- `equipe.js` : amis, messages et tablée (candidature groupée)
+- `qr.js` : QR codes, compilé depuis `src3d/`
 - `tuto.js` : le tuto d'ouverture
 - `art.js` : les illustrations
 - `alca3d.js` : la 3D, compilée depuis `src3d/`
 - `fonts/` : Montserrat Alternates
 
-## Tester
-Réglages > Simulations rejoue chaque animation. Les données sont des exemples, gardées sur l'appareil.
 
 ## Recompiler la 3D
 ```

@@ -55,9 +55,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balan
 
 /* Panneaux */
 .shade{position:absolute;inset:0;background:var(--shade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;width:100%;display:block}
-.sheet{position:absolute;left:0;right:0;bottom:-60px;max-height:calc(86% + 60px);padding-bottom:60px;background:var(--sheet);border-radius:54px 54px 0 0;overflow:hidden;display:flex;flex-direction:column;transform-origin:50% 0;will-change:transform}
+.sheet{position:absolute;left:0;right:0;bottom:-60px;padding-bottom:60px;background:var(--sheet);border-radius:54px 54px 0 0;overflow:hidden;display:flex;flex-direction:column;transform-origin:50% 0;will-change:transform}
 .sheet.from-top{bottom:auto;top:-60px;padding:60px 0 0;border-radius:0 0 54px 54px;transform-origin:50% 100%}.from-top .grab{top:auto;bottom:0}.from-top .grab:after{top:auto;bottom:12px}.from-top .sheet-in{padding:calc(var(--st) + 28px) 24px 48px}
-.tall:not(.from-top){height:calc(88% + 60px);max-height:none}
 .grab{position:absolute;z-index:5;top:0;left:0;right:0;height:34px;touch-action:none;cursor:grab}
 .grab:after{content:"";position:absolute;top:12px;left:50%;width:46px;height:6px;margin-left:-23px;border-radius:3px;background:var(--ink);opacity:.2}
 .sheet-in{overflow-y:auto;overscroll-behavior:contain;padding:44px 24px calc(var(--sb) + 28px);scrollbar-width:none}

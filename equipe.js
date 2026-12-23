@@ -20,7 +20,7 @@ function talk(k,done,j){const p=person(k),jid=j&&j.id,mark=()=>{(st.read=st.read
 
 /* ---------- Toutes les conversations ---------- */
 function inbox(){sheet('<h2 data-in>Messages</h2><div id="ib"></div>',{onclose(){if(TB)TB.refresh()},init(el){const draw=()=>{if(!el.isConnected&&el._i)return;el._i=1;const L=people();$('#ib',el).innerHTML=`<div class="stack">${L.map(k=>{const p=person(k),m=lastM(k),a=m.j&&job(m.j),u=unread(k);return `<button class="row press big" data-in data-k="${esc(k)}">${pic(p)}<span class="tx"><b>${esc(p.name)}</b>${a?`<small style="color:var(--accent-ink)">${esc(a.title)}</small>`:''}<small class="one" ${u?'style="color:var(--ink);font-weight:800"':''}>${m.f===meK()?'Toi : ':''}${esc(m.t)}</small></span>${u?'<i class="pip nw st"></i>':''}</button>`}).join('')||'<div class="none" data-in>Aucun message</div>'}</div>`;$$('[data-k]',el).forEach(b=>b.onclick=()=>talk(b.dataset.k,draw))};draw()}})}
-const inboxRow=()=>{const n=newMsgs();return `<button class="row press big" data-in id="ibx"><span class="dot" style="background:var(--ink);color:var(--bg)">${icon('chat')}</span><span class="tx"><b>Messages</b><small>${n?n+' non lu'+(n>1?'s':''):people().length||'Aucun'}</small></span>${n?'<i class="pip nw st"></i>':''}</button>`};
+const inboxRow=()=>{const n=newMsgs();return `<button class="row press big" data-in id="ibx"><span class="dot" style="background:var(--ink);color:var(--bg)">${icon('chat')}</span><span class="tx"><b>Mes messages</b><small>${n?n+' non lu'+(n>1?'s':''):people().length||'Aucun'}</small></span>${n?'<i class="pip nw st"></i>':''}</button>`};
 
 /* ---------- Mes amis ---------- */
 const doneN=k=>{const d=k===meK()?st:readU(k.slice(2),'student');return d?Object.values(d.apps).filter(x=>x==='ok').length:0};

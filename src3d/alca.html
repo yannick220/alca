@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0;background:#888"><script>window.K={calm:()=>false,sheets:[],still:0}</script><script>var TR={}</script><script src="alca3d.js"></script><script>
+const S={svg:{dataset:{}},still:false,open:{x:1,t:1,v:0},rx:{x:0,v:0},ry:{x:0,v:0},j:{x:0,v:0},mem:{}};
+const PER={patisserie:2.6,vin:5.4,mer:3.8,grill:3.2,pizza:4.4,glace:6.25,etages:3.4,vestiaire:4.19,salle:2.8,cuisine:3,bar:4.19,matin:2.78,plonge:3.93,accueil:3,runner:3.14};
+let act={};function rend(k,mode,t,N,q){const R=G3.R,T=G3.THREE;G3.stop();const a=act[k]||(act[k]=G3.A.mission(k));const c=document.createElement('canvas');R.setSize(N,N,false);R.setViewport(0,0,N,N);R.setScissor(0,0,N,N);
+ S.svg.dataset.fit='';S.open.x=1;a.pose(S,t,.04,1,1);a.camera.aspect=1;const f=27*Math.PI/180,d=5.15/2/Math.tan(f/2),cy=-.95+5.15/2;a.camera.fov=27;a.camera.position.set(0,cy+d*.2,d*.98);a.camera.lookAt(0,cy-.05,0);a.camera.updateProjectionMatrix();
+ const P=a.parts;P.root.rotation.set(0,Math.sin(t*2*Math.PI/PER[k])*.05,0);P.B.forEach(b=>b.visible=false);P.F.forEach(b=>b.visible=false);const fl=a.scene.floor;a.ombre=a.ombre||new T.ShadowMaterial({opacity:.24});P.mat=P.mat||P.pla.material;
+ P.pla.visible=mode!=='cl';P.ob.visible=mode==='ob';P.cl.visible=mode==='cl'||mode==='po';fl.visible=mode==='pl'||mode==='po';P.pla.material=mode==='ob'?a.ombre:P.mat;
+ if(mode==='pf'){P.pla.visible=P.cl.visible=P.ob.visible=fl.visible=false;const m=P.F[0];m.visible=true;m.position.set(0,1.62,0);m.scale.setScalar(2);m.material.opacity=.95}
+ if(P.cl.visible){P.cl.position.set(0,0,0);P.cl.rotation.set(0,0,0)}
+ R.render(a.scene,a.camera);c.width=c.height=N;c.getContext('2d').drawImage(R.domElement,0,0);return c.toDataURL('image/webp',1)}
+</script></body></html>

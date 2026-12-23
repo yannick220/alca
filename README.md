@@ -26,13 +26,13 @@ Des extras en hôtellerie-restauration. Chaque mission est servie sous cloche.
 - `equipe.js` : amis, messages et tablée (candidature groupée)
 - `qr.js` : QR codes, compilé depuis `src3d/`
 - `art.js` : les illustrations
-- `alca3d.js` : la 3D, compilée depuis `src3d/`
+- `images.js`, `img/` : visuels 3D calculés à l’avance, lus comme de simples images (sources dans `src3d/`)
 - `fonts/` : Montserrat Alternates
 
 
 ## Recompiler la 3D
 ```
-cd src3d && npm i three esbuild && npx esbuild alca.js --bundle --minify --format=iife --outfile=../alca3d.js
+- `images.js`, `img/` : visuels 3D calculés à l’avance, lus comme de simples images (sources dans `src3d/`)
 ```
 Sans WebGL, les dessins à plat s'affichent à la place.
 

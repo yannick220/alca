@@ -1,6 +1,6 @@
 {
-  "name": "ALCA — Extras en hôtellerie-restauration",
-  "short_name": "ALCA",
+  "name": "alca — Extras en hôtellerie-restauration",
+  "short_name": "alca",
   "description": "Mise en relation entre étudiants et professionnels pour des missions d’extra.",
   "lang": "fr",
   "start_url": "./",
@@ -21,6 +21,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-plein-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-plein-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

@@ -277,5 +277,8 @@ function start(){K.closeAll();consOpen();deck=null;TB=null;const pro=st.role==='
   const news=()=>{if(!TB)return;const nt=st.notes||[];st.notes=[];nt.forEach(t=>notif(st,{t,i:1}));if(!pro){arch(st);vuInit(st.news&&st.news[0])}save();avatar();nt.forEach((x,i)=>setTimeout(()=>ses&&toast(x,'bell'),500+i*2700));if(st.news){const[i,k]=st.news;st.news=null;save();if(job(i))setTimeout(()=>ses&&won(job(i),k),calm()?0:600)}};
   const inv=()=>{news();const m=/[?&]ami=([A-Za-z0-9]{6})/.exec(location.search);if(m&&!pro){history.replaceState(history.state,'',location.pathname);friends();setTimeout(()=>askCode(m[1].toUpperCase()),calm()?0:500)}};
   setTimeout(()=>{if(!TB||!ses)return;inv()},calm()?0:1150)}
-K.splash('alca').then(()=>{if(ses&&(st.users[ses.uid]||base.users[ses.uid])&&readU(ses.uid,ses.role)){load();start()}else{ses=null;login()}});
+/* le pingouin part de la place exacte de l'icône affichée par le téléphone, puis monte pour laisser entrer le nom */
+const PIN='<img class="pin" src="pingouin.svg" alt="">';
+K.splash('alca',{pre:PIN,delay:430,time:1500,init(s){const p=$('.pin',s);p.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-44%) scale(1.06,.9)',offset:.22},{transform:'translate(-50%,-92%) scale(.95,1.07)',offset:.6},{transform:'translate(-50%,-83%) scale(1.02,.98)',offset:.8},{transform:'translate(-50%,-85%)'}],{duration:620,delay:240,easing:'ease-out',fill:'both'});
+  /* il se dandine une fois le nom arrivé */p.animate([0,-5,4,-2,0].map(r=>({rotate:r+'deg'})),{duration:560,delay:900,easing:'ease-in-out'})}}).then(()=>{if(ses&&(st.users[ses.uid]||base.users[ses.uid])&&readU(ses.uid,ses.role)){load();start()}else{ses=null;login()}});
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

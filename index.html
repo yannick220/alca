@@ -6,22 +6,23 @@
 <meta name="theme-color" content="#F6F0F0">
 <meta name="description" content="Des extras en hôtellerie-restauration, servis sous cloche.">
 <title>alca</title>
-<meta name="application-name" content="ALCA">
+<meta name="application-name" content="alca">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ALCA">
+<meta name="apple-mobile-web-app-title" content="alca">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ma-800.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var p=JSON.parse(localStorage.getItem('alca.prefs')||'{}').theme||'auto';document.documentElement.dataset.theme=p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}catch(e){}</script>
+<link rel="preload" href="pingouin.svg" as="image">
 <link rel="stylesheet" href="core.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="app"><div class="stage"></div></div>
+<div class="app"><div class="stage"></div><div class="splash avant"><img class="pin" src="pingouin.svg" alt=""></div></div>
 <script src="core.js"></script>
 <script src="images.js"></script>
 <script src="art.js"></script>

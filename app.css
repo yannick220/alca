@@ -45,8 +45,6 @@
 /* Missions */
 .next{position:relative;width:100%;height:236px;border-radius:48px;background:var(--c);color:#fff;overflow:hidden;text-align:left;display:block}.next .in{position:absolute;left:26px;top:24px;right:26px;z-index:2}
 .next small{font-size:14px;font-weight:700}.next b{display:block;white-space:nowrap;font-size:min(46px,11.4vw);font-weight:900;letter-spacing:-.06em;line-height:1;margin:2px 0 0}.next>svg{position:absolute;right:-46px;bottom:-6px;width:236px}.next .btm{position:absolute;left:26px;bottom:24px;z-index:2;font-size:15px;font-weight:800;line-height:1.25;max-width:46%}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border-radius:42px;padding:18px 14px}.cal span{font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:4px}
-.cd{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:14.5px;font-weight:700;position:relative;padding:0}.cd.past{opacity:.3}.cd.today{background:var(--panel)}.cd.wt{box-shadow:inset 0 0 0 3px var(--c)}.cd.va{background:var(--c);color:#fff;font-weight:900}
 .dot svg:not(.ic){width:100%;height:100%}.dot.k{background:var(--c)}
 /* Moi */
 .who{display:flex;flex-direction:column;align-items:center;text-align:center}.who .av{width:156px;height:156px;border-radius:50%;background:var(--accent);color:#fff;overflow:hidden;display:grid;place-items:center}.who .av b{font-size:56px;font-weight:900;letter-spacing:-.06em}.who .av img,.dot img,.rnd img{width:100%;height:100%;object-fit:cover;display:block}.avp{width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin:-46px 0 0 112px;position:relative;box-shadow:0 0 0 5px var(--sheet)}.who .tag{margin-top:14px;height:38px;border-radius:19px;padding:0 17px;font-size:14px}.who .tag .ic{width:16px;height:16px;stroke-width:3.4}.who h1{font-size:32px;margin-top:18px}.who p{color:var(--mute);margin-top:6px;font-size:15px}
@@ -65,7 +63,7 @@
 .void>div,.moment>[data-pop]{position:relative}.dot{position:relative}
 .next .btm,.next .in{z-index:3}
 .view .b-up{top:calc(var(--st) + 170px)}.view .b-down{bottom:calc(var(--sb) + 104px)}@media(max-height:720px){.view .b-up{top:calc(var(--st) + 86px)}}
-.sheet .cal,.sheet .stat{background:var(--panel)}.sheet .cd.today{background:var(--sheet)}.row .btn.sm{width:52px;height:52px;padding:0;border-radius:50%;flex:none}.void{z-index:4}
+.sheet .stat{background:var(--panel)}.row .btn.sm{width:52px;height:52px;padding:0;border-radius:50%;flex:none}.void{z-index:4}
 
 /* Profil à gauche, filtres à droite */
 .lead{overflow:hidden}.pl.n2{top:58px;gap:7px;background:#1D1114;color:#fff}.pl.n2 .ic{width:18px;height:18px}
@@ -166,3 +164,11 @@ a.row{color:inherit;text-decoration:none}
 .pst{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.pst .ic{width:20px;height:20px}
 .hd3{gap:8px!important}.hd3 .rnd{position:relative}
 .hd3 .pip{font-style:normal}
+/* mes jours : cœur rouge intéressé, jaune en attente, vert validé, gris passé */
+.dy.va{background:#0E8463;color:#fff}.dy.va b{color:#fff}.dy.wt{background:#FFC93D;color:#1D1114}.dy.wt b{color:#1D1114}.dy.pa{background:var(--mute);color:var(--bg)}.dy.pa b{color:var(--bg)}.dy.li{box-shadow:inset 0 0 0 3px var(--accent);background:var(--card);color:var(--ink)}.dy.auj:disabled{opacity:.85;background:var(--card)}
+.pln .li{box-shadow:inset 0 0 0 3px var(--accent)}.pst.li{background:var(--accent);color:#fff}
+.lgp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:16px;font-size:13px;font-weight:700;color:var(--mute)}.lgp span{display:flex;align-items:center;gap:7px;box-shadow:none}.lgp i{width:13px;height:13px;border-radius:50%}.lgp .li i{box-shadow:inset 0 0 0 3px var(--accent)}.lgp .wt i{background:#FFC93D}.lgp .va i{background:#0E8463}.lgp .pa i{background:var(--mute)}
+.tools{display:flex;gap:8px}
+/* haut du profil */
+.who{position:relative}.pb{position:absolute;top:0;display:flex;flex-direction:column;gap:10px}.pb.l{left:0}.pb.r{right:0}.pb .rnd{width:54px;height:54px;position:relative}.pb .pip,.stat .pip{font-style:normal}.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
+button.stat{position:relative}.row em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--accent-ink);margin-bottom:2px}.row.neuf{box-shadow:inset 0 0 0 3px var(--accent)}

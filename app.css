@@ -57,12 +57,12 @@
 .ck{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}.ck.ok{background:var(--ok);color:var(--okink)}
 .step{display:flex;align-items:center;justify-content:space-between;height:58px;border-radius:29px;background:var(--panel);padding:6px}.step button{width:46px;height:46px;border-radius:50%;background:var(--card);font-size:24px;font-weight:800;line-height:1}[data-theme=light] .step button{background:#fff}.step b{font-size:19px;font-weight:900}
 .moment .eur{font-size:78px;font-weight:900;letter-spacing:-.07em;line-height:1}
-@media(max-height:720px){.rail{display:none}.deck{top:calc(var(--st) + 112px)}.tk h1{font-size:23px}.tk-b{padding:14px 18px 38px}.nums{margin:10px 0 0}}
+@media(max-height:720px){.rail{top:calc(var(--st) + 78px);height:42px}.rail .dy{width:42px;height:42px;font-size:0;gap:0}.rail .dy b{font-size:16px}.rail .dy i{display:none}.dev{top:calc(var(--st) + 78px)!important;width:42px!important;height:42px!important}.mois{top:calc(var(--st) + 74px)!important}.deck{top:calc(var(--st) + 152px)}.tk h1{font-size:23px}.tk-b{padding:14px 18px 38px}.nums{margin:10px 0 0}}
 @media(max-width:350px){.nav button{width:84px}.num b{font-size:19px}}
 /* 3D */
 .void>div,.moment>[data-pop]{position:relative}.dot{position:relative}
 .next .btm,.next .in{z-index:3}
-.view .b-up{top:calc(var(--st) + 170px)}.view .b-down{bottom:calc(var(--sb) + 104px)}@media(max-height:720px){.view .b-up{top:calc(var(--st) + 86px)}}
+.view .b-up{top:calc(var(--st) + 170px)}.view .b-down{bottom:calc(var(--sb) + 104px)}@media(max-height:720px){.view .b-up{top:calc(var(--st) + 126px)}}
 .sheet .stat{background:var(--panel)}.row .btn.sm{width:52px;height:52px;padding:0;border-radius:50%;flex:none}.void{z-index:4}
 
 /* Profil à gauche, filtres à droite */
@@ -175,3 +175,10 @@ button.stat{position:relative}.row em{display:block;font-style:normal;font-size:
 /* ouverture : même rouge que l'icône, pingouin seul puis le nom dessous */
 .splash{background:#D3061C}.pin{position:absolute;left:50%;top:50%;height:150px;transform:translate(-50%,-50%);transform-origin:50% 100%}.splash b{position:absolute;left:0;right:0;justify-content:center;top:calc(50% + 34px);font-size:76px;line-height:1.1}
 .pb b{font-size:17px;font-weight:900;letter-spacing:-.03em}
+/* la semaine et le mois : un seul agenda */
+.dev{position:absolute;z-index:7;right:14px;top:calc(var(--st) + 99px);width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;touch-action:none;color:var(--ink)}.dev .ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:dvf 2.8s 1.6s ease-in-out 2}@keyframes dvf{0%,40%,100%{transform:none}20%{transform:translateY(5px)}}
+.dev~.deck{z-index:0}.rail:has(+.dev){padding-right:74px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 92px),transparent calc(100% - 62px));mask:linear-gradient(90deg,#000 calc(100% - 92px),transparent calc(100% - 62px))}
+.mois{position:absolute;z-index:14;left:12px;right:12px;top:calc(var(--st) + 80px);background:var(--card);border-radius:40px;padding:12px 12px 0;visibility:hidden;touch-action:none;will-change:clip-path}.mois .pln{margin:0}.mois .agd-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mois .agd-h .rnd{background:var(--bg)}.mois .pln .auj:disabled{background:var(--bg)}.mois .lgp{margin-top:12px;gap:6px 14px}
+.mo-g{display:block;width:100%;height:32px;position:relative}.mo-g:after{content:"";position:absolute;left:50%;top:14px;width:46px;height:6px;margin-left:-23px;border-radius:3px;background:var(--track)}
+.hors{position:absolute;z-index:12;inset:0}.hors[hidden]{display:none}
+.rail .dy:disabled,.mois .agd-g button:disabled{pointer-events:none}

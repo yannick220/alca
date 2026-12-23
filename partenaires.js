@@ -1,0 +1,21 @@
+/* Partenaires de la MDL : reconnus par la liste de l'administrateur, ou validés à la main.
+   L'annonce n'attend jamais : le badge se calcule à l'affichage et arrive donc après coup. */
+const mdl=()=>st.mdl=Object.assign({list:[],ok:{},no:{}},st.mdl);
+const nrm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^\s*(le |la |les |l['’])/,'').replace(/[^a-z0-9]/g,'');
+const inList=n=>!!nrm(n)&&mdl().list.some(x=>nrm(x)===nrm(n));
+const proOf=u=>ses&&ses.uid===u&&ses.role==='pro'?st.pro:(readU(u,'pro')||{}).pro;
+/* une validation vaut pour un nom d'établissement : s'il change, elle est à refaire */
+const partner=(u,p=proOf(u))=>{if(!p||isPart(p)||!nrm(p.org))return false;const m=mdl(),k=nrm(p.org);return m.no[u]!==k&&(m.ok[u]===k||inList(p.org))};
+const partnerAd=j=>!(j.types&&isPart(j))&&(j.own?partner(j.own):inList(j.org));
+const pending=()=>Object.keys(st.users).filter(u=>{const p=proOf(u),k=p&&nrm(p.org);return k&&!isPart(p)&&typesOf(p).length&&mdl().no[u]!==k&&!partner(u,p)});
+const MDL=(c='')=>`<span class="mdl ${c}">${icon('shield')}Partenaire MDL</span>`;
+function tellPro(u,t){const mine=ses.uid===u&&ses.role==='pro',d=mine?st:readU(u,'pro');if(!d)return;(d.notes=d.notes||[]).push(t);if(!mine)store.set(ukey(u,'pro'),d)}
+function partners(done){sheet(`<h2 data-in>Partenaires MDL</h2><div id="pq"></div><div class="h3" data-in>Liste des partenaires</div><form class="say" data-in style="margin-bottom:12px"><input id="pn" placeholder="Nom ; autre nom" aria-label="Ajouter des partenaires" autocomplete="off"><button class="rnd fill press" aria-label="Ajouter">${icon('plus')}</button></form><div id="pl"></div>`,{onclose(){refresh();done&&done()},init(el){const m=mdl();
+  const draw=()=>{const W=pending(),V=Object.keys(m.ok).filter(u=>partner(u)&&!inList(proOf(u).org));
+    $('#pq',el).innerHTML=W.length?`<div class="h3" data-in>À valider</div><div class="stack pq">${W.map(u=>{const p=proOf(u);return `<div class="row" data-in>${face(p.org)}<span class="tx"><b>${esc(p.org)}</b><small>${esc(typesOf(p).join(', '))} · ${esc(p.city)}</small></span><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-no="${u}" aria-label="Refuser ${esc(p.org)}">${icon('x')}</button><button class="rnd fill press" style="width:48px;height:48px" data-ok="${u}" aria-label="Valider ${esc(p.org)}">${icon('check')}</button></div>`}).join('')}</div>`:'';
+    $('#pl',el).innerHTML=`<div class="stack">${V.map(u=>`<div class="row" data-in>${face(proOf(u).org)}<span class="tx"><b>${esc(proOf(u).org)}</b><small>Validé à la main</small></span><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-u="${u}" aria-label="Retirer">${icon('x')}</button></div>`).join('')}${m.list.map((n,i)=>`<div class="row" data-in>${face(n)}<span class="tx"><b>${esc(n)}</b></span><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-l="${i}" aria-label="Retirer ${esc(n)}">${icon('x')}</button></div>`).join('')||(V.length?'':'<div class="none" data-in>Aucun partenaire</div>')}</div>`;
+    const on=(a,f)=>$$(`[data-${a}]`,el).forEach(b=>b.onclick=()=>{f(b.dataset[a]);save();avatar();adminPip();draw()});
+    on('ok',u=>{m.ok[u]=nrm(proOf(u).org);delete m.no[u];tellPro(u,'Tu es partenaire MDL');snd.win();buzz(12)});on('no',u=>{m.no[u]=nrm(proOf(u).org);snd.drop()});on('u',u=>{delete m.ok[u];m.no[u]=nrm(proOf(u).org);snd.drop()});on('l',i=>{m.list.splice(+i,1);snd.drop()})};
+  $('form',el).onsubmit=e=>{e.preventDefault();const i=$('#pn',el),N=i.value.split(/[;\n]/).map(x=>x.trim()).filter(x=>nrm(x)&&!inList(x));if(!N.length)return shake(i);const before=Object.keys(st.users).filter(u=>partner(u));N.forEach(x=>{if(!inList(x))m.list.push(x)});m.list.sort((a,b)=>a.localeCompare(b,'fr'));
+    /* ajouter un nom à la liste lève un ancien refus */Object.keys(m.no).forEach(u=>{if(N.some(x=>nrm(x)===m.no[u]))delete m.no[u]});Object.keys(st.users).forEach(u=>{if(partner(u)&&!before.includes(u))tellPro(u,'Tu es partenaire MDL')});save();i.value='';snd.pop();avatar();adminPip();draw()};draw()}})}
+function adminPip(){const b=$('#adm');if(!b)return;const n=pending().length+newMails();let e=$('.pip',b);if(!n)return e&&e.remove();if(!e){e=document.createElement('i');e.className='pip nw';b.style.position='relative';b.append(e)}}

@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ma-800.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var p=JSON.parse(localStorage.getItem('alca.prefs')||'{}').theme||'auto';document.documentElement.dataset.theme=p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}catch(e){}</script>
+<script>document.documentElement.classList.add('g3w');setTimeout(function(){if(!window.G3)document.documentElement.classList.remove('g3w')},8000);try{var p=JSON.parse(localStorage.getItem('alca.prefs')||'{}').theme||'auto';document.documentElement.dataset.theme=p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="core.css">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -27,6 +27,7 @@
 <script src="donnees.js"></script>
 <script src="compte.js"></script>
 <script src="equipe.js"></script>
+<script src="partenaires.js"></script>
 <script src="admin.js"></script>
 <script src="app.js"></script>
 <script src="alca3d.js" defer></script>

@@ -22,6 +22,7 @@ Des extras en hôtellerie-restauration. Chaque mission est servie sous cloche.
 - `donnees.js` : les missions d'exemple
 - `compte.js` : connexion, profil, photo
 - `admin.js` : outils d'administration
+- `partenaires.js` : partenaires de la MDL, liste, validation et badge
 - `equipe.js` : amis, messages et tablée (candidature groupée)
 - `qr.js` : QR codes, compilé depuis `src3d/`
 - `art.js` : les illustrations

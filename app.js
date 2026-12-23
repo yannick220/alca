@@ -172,12 +172,12 @@ missions(v){const ok=avenir('ok'),wt=avenir('sent'),li=avenir('like'),n=ok.find(
 moi(v){const m=st.me,u=user(),A=age(m.birth);if(!$('.who',v)){v._o=null;v._mo=null}const P={pa:passees(),va:avenir('ok'),wt:avenir('sent')},g=P.pa.reduce((a,j)=>a+total(j),0),fr=reqIn().length;
   const S=(k,t)=>`<button class="stat press ${k}" data-in data-s="${k}" aria-expanded="false" aria-controls="ls"><b>${P[k].length}</b><small><i></i>${t}</small></button>`;
   v.innerHTML=`<div class="who">${avBig()}<h1 data-in>${esc(m.first)} ${esc(m.last)}</h1><p data-in>${[m.school,m.cls].filter(Boolean).map(esc).join(' · ')}</p>${A==null?'':`<span class="tag" data-pop>${A} ans</span>`}</div>
-  <div class="gain" data-in><span>Mes gains</span><b id="g">0 €</b></div>
+  <div class="gain" data-in><span>Mes gains</span><b id="gn">0 €</b></div>
   <div class="stats">${S('pa',P.pa.length>1?'passées':'passée')}${S('va',P.va.length>1?'validées':'validée')}${S('wt','en attente')}</div><div class="ouv" id="ls"><div><div class="stack"></div></div></div>
   <div class="stack" style="margin-top:10px"><button class="row press big" data-in id="am"><span class="dot" style="background:var(--ink);color:var(--bg)">${icon('people')}</span><span class="tx"><b>Mes amis</b><small>${fr?plural(fr,'demande'):amis().length||'Aucun'}</small></span>${amis().length&&!fr?faces(amis()):''}${fr?'<i class="pip nw st"></i>':''}</button>${inboxRow()}</div>
   <div class="agd pln" data-in id="ag"></div>
   <div class="stack" style="margin-top:10px"><button class="row press big" data-in id="cv"><span class="dot">${icon('card')}</span><span class="tx"><b>Mon CV</b><small>${plural(m.exp.length+P.pa.length+(m.past||[]).length,'expérience')}</small></span></button></div>`;
-  roll($('#g',v),g,{fmt:n=>Math.round(n).toLocaleString('fr-FR')+' €',delay:250});agenda($('#ag',v),v);
+  roll($('#gn',v),g,{fmt:n=>Math.round(n).toLocaleString('fr-FR')+' €',delay:250});agenda($('#ag',v),v);
   const O=$('#ls',v),ouvre=(k,vite)=>{v._o=k;$$('[data-s]',v).forEach(b=>{const on=b.dataset.s===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});if(k){$('.stack',O).innerHTML=P[k].map(j=>ligne(j,k)).join('')||`<div class="none">${{pa:'Aucune mission passée',va:'Aucune mission validée',wt:'Aucune demande en attente'}[k]}</div>`;$$('[data-id]',O).forEach(b=>b.onclick=()=>detail(fiche(b.dataset.id)));if(!vite)$$('.stack>*',O).forEach((e,i)=>from(e,{transform:'translateY(-16px)'},{delay:i*45}))}O.inert=!k;O.classList.toggle('on',!!k)};
   ouvre(v._o,true);$$('[data-s]',v).forEach(b=>b.onclick=()=>{snd.pop();buzz(5);gulp(b,.12);ouvre(v._o===b.dataset.s?null:b.dataset.s)});
   $('#pg',v).onclick=photoPick;$('#cv',v).onclick=()=>editCv();$('#ibx',v).onclick=inbox;$('#am',v).onclick=()=>friends()},

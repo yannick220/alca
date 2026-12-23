@@ -57,7 +57,7 @@ const flat=j=>j.cand.flatMap(c=>c.members||[c]),left=j=>j.n-flat(j).filter(c=>c.
 const faces=(ks,m=3)=>`<span class="faces sm">${ks.slice(0,m).map(k=>pic(person(k))).join('')}</span>`;
 const others=t=>t.seats.filter(s=>s.k!==meK()).map(s=>person(s.k).first);
 const liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
-const asCand=(k,id,t)=>{const p=person(k),me=NU.on&&(k===meK()?NU.cv():((t&&t.fi)||{})[k.slice(2)]);return{k,...(me?{me}:{}),name:p.name,detail:[p.cls,(n=>n?plural(n,'expérience'):'')(me?me.exp.length:p.cv?p.cv[2].length:0)].filter(Boolean).join(' · '),app:id}};
+const asCand=(k,id,t)=>{const p=person(k),me=NU.on&&(k===meK()?NU.cv():((t&&t.fi)||{})[k.slice(2)]);const min=me?!!me.min:mineur(ageDe(k));return{k,...(me?{me}:{}),...(min?{min}:{}),name:p.name,detail:[p.cls,(n=>n?plural(n,'expérience'):'')(me?me.exp.length:p.cv?p.cv[2].length:0)].filter(Boolean).join(' · '),app:id}};
 function pushCand(id,c){const a=adOf(id);if(a)a.cand.push(c)}
 function pullCand(id,k){const a=adOf(id);if(!a)return;a.cand=a.cand.filter(c=>c.k!==k);a.cand.forEach(c=>{if(c.members)c.members=c.members.filter(m=>m.k!==k)});a.cand=a.cand.filter(c=>!c.members||c.members.length)}
 /* dépôt d'une candidature d'équipe : une seule, pour tout le monde */
@@ -88,7 +88,7 @@ function table(j){let t=Object.values(st.teams).find(x=>x.job==j.id&&x.host===me
 
 /* ---------- Invitations reçues ---------- */
 const invites=()=>(st.invites||[]).map(i=>st.teams[i]).filter(t=>t&&!t.sent&&job(t.job));
-const inviteRow=t=>{const j=job(t.job),h=person(t.host);return`<div class="row" data-in>${pic(h)}<button class="tx" style="text-align:left" data-id="${j.id}"><b>${esc(h.first)} t’invite</b><small>${esc(j.title)} · ${short(j)}</small></button><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-non="${t.id}" aria-label="Refuser">${icon('x')}</button><button class="ck press" style="width:48px;height:48px" data-oui="${t.id}" aria-label="Accepter">${icon('check')}</button></div>`};
+const inviteRow=t=>{const j=job(t.job),h=person(t.host);return`<div class="row" data-in>${pic(h)}<button class="tx" style="text-align:left" data-id="${j.id}"><b>${esc(h.first)} t’invite</b><small>${interdit(j)||esc(j.title)+' · '+short(j)}</small></button><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-non="${t.id}" aria-label="Refuser">${icon('x')}</button>${interdit(j)?'':`<button class="ck press" style="width:48px;height:48px" data-oui="${t.id}" aria-label="Accepter">${icon('check')}</button>`}</div>`};
 function bindInvites(v){$$('[data-non]',v).forEach(b=>b.onclick=()=>{const t=st.teams[b.dataset.non];t.seats=t.seats.filter(s=>s.k!==meK());st.invites=st.invites.filter(i=>i!==t.id);save();snd.drop();refresh()});
   $$('[data-oui]',v).forEach(b=>b.onclick=()=>{const t=st.teams[b.dataset.oui],j=job(t.job);conflict(j,()=>{t.seats.find(s=>s.k===meK()).s='yes';st.invites=st.invites.filter(i=>i!==t.id);st.apps[j.id]='like';delete st.out[j.id];save();b.classList.add('ok');gulp(b,.4);const r=rect(b);burst(r.cx,r.cy,{n:20,r:70,colors:[T(j).c,'#FFC93D','#0E8463'],shapes:BITS});snd.pop();buzz([10,30,10]);
     setTimeout(refresh,calm()?0:800)})})}

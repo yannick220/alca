@@ -39,3 +39,5 @@ Sans WebGL, les dessins à plat s'affichent à la place.
 
 ## Comptes
 Prototype sans serveur : comptes, camarades et candidatures restent sur l'appareil. Le mot de passe n'est conservé que sous forme d'empreinte salée (PBKDF2).
+
+Icônes : Phosphor Icons, licence MIT, https://phosphoricons.com

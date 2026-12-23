@@ -156,3 +156,9 @@ a.row{color:inherit;text-decoration:none}
 .v3 .bl{position:absolute;border-radius:50%;width:62cqw;height:62cqw;right:-22cqw;top:-26cqw;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.3),rgba(255,255,255,.06) 62%,rgba(255,255,255,.1));transform-box:border-box}.v3 .b2{width:46cqw;height:46cqw;right:auto;left:-20cqw;top:auto;bottom:16cqh}
 .dish .bl,.nx .bl,.lg .bl{display:none}.next>.v3{inset:auto -52px -14px auto;width:246px;height:246px}
 .mi{position:absolute;inset:0;width:100%;height:100%;display:block}.dot.k,.ctr{position:relative}.ctr{position:absolute}
+/* Mon planning : vert validé, jaune en attente */
+.lgp{display:flex;gap:8px;margin:0 0 12px}.lgp span{display:flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 12px;border-radius:19px;background:var(--panel);font-size:14px;white-space:nowrap}.lgp b{font-weight:800}.lgp i{width:14px;height:14px;border-radius:50%}
+.va>i,.pln .va,.pst.va{background:#0E8463;color:#fff}.wt>i,.pln .wt,.pst.wt{background:#FFC93D;color:#1D1114}
+.pln .agd-g button:not(.va):not(.wt){font-weight:600}.pln .agd-g .past{opacity:.4}.pln .auj:not(.va):not(.wt){background:var(--sheet)}.pln .sel{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}.pln .mix:after{content:"";position:absolute;right:-1px;top:-1px;width:13px;height:13px;border-radius:50%;background:#FFC93D;box-shadow:0 0 0 3px var(--panel)}
+.pst{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.pst .ic{width:20px;height:20px}
+.pln .agd-g button{width:36px}.pln .agd-g{gap:7px 0}

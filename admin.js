@@ -3,7 +3,7 @@ const isAdmin=()=>!!user().admin,adminTaken=()=>Object.values(base.users).some(u
 /* cinq touches rapides */
 function five(el,f){let n=0,t=0;el.addEventListener('click',()=>{const k=performance.now();n=k-t<450?n+1:1;t=k;if(n===5){n=0;f()}})}
 /* le raccourci, à côté des paramètres, seulement pour l'administrateur */
-function adminBtn(){const p=$('#pa');if(!p||!isAdmin()||$('#adm'))return;p.insertAdjacentHTML('afterend',`<button class="rnd soft press" id="adm" aria-label="Administration">${icon('shield')}</button>`);$('#adm').onclick=e=>{gulp(e.currentTarget,.2);admin()};adminPip()}
+function adminBtn(){const p=$$('#pa').pop();if(!p||!isAdmin()||$('#adm',p.parentElement))return;p.parentElement.insertAdjacentHTML('beforeend',`<button class="rnd soft press" id="adm" aria-label="Administration">${icon('shield')}</button>`);$('#adm',p.parentElement).onclick=e=>{gulp(e.currentTarget,.2);admin()};adminPip()}
 
 const sims=()=>st.extra.filter(j=>j.sim);
 const addSim=o=>{const ad={km:Math.round(5+Math.random()*60)/10,...o,id:Date.now()+Math.floor(Math.random()*1e5),sim:true,by:o.org,cand:[]};st.ads.push(ad);st.extra.push(structuredClone(ad));return ad};

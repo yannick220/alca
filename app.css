@@ -188,3 +188,4 @@ button.stat{position:relative}.row em{display:block;font-style:normal;font-size:
 .mois~.deck{top:calc(var(--st) + 204px)}.view .mois~.b-up{top:calc(var(--st) + 178px)}
 @media(max-height:720px){.mois{top:calc(var(--st) + 74px);height:250px}.sem-g button{width:36px;height:36px;font-size:16px}.mo-t{height:30px;font-size:16px}.mo-g{top:calc(var(--st) + 119px);height:14px}.mo-g:after{top:4px}.mois~.deck{top:calc(var(--st) + 164px)}.view .mois~.b-up{top:calc(var(--st) + 138px)}}
 .pst.va{background:#0E8463;color:#fff}.pst.wt{background:#FFC93D;color:#1D1114}
+/* boutons d'une fiche : l'action, puis dessous le renoncement */.foot.col{box-shadow:0 14px 0 var(--sheet);flex-direction:column;gap:4px;padding-bottom:calc(var(--sb) + 14px)}.foot.col>div{display:flex;gap:10px}.foot.col .bye{margin:0;height:46px;font-size:15px;color:var(--mute)}.foot.col .bye .ic{width:20px;height:20px}@media(max-width:350px){.foot.col>div{gap:7px}}

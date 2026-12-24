@@ -88,7 +88,7 @@ function table(j){let t=Object.values(st.teams).find(x=>x.job==j.id&&x.host===me
     const maj=()=>{if(!el.isConnected)return document.removeEventListener('nuage',maj);const x=st.teams[t.id];if(x)t=x;draw()};document.addEventListener('nuage',maj);draw()}})}
 
 /* ---------- Invitations reçues ---------- */
-const invites=()=>(st.invites||[]).map(i=>st.teams[i]).filter(t=>t&&!t.sent&&!cut(t.host)&&job(t.job));
+const invites=()=>(st.invites||[]).map(i=>st.teams[i]).filter(t=>t&&!t.sent&&!cut(t.host)&&job(t.job)&&!fini(job(t.job)));
 const inviteRow=t=>{const j=job(t.job),h=person(t.host);return`<div class="row" data-in>${pic(h)}<button class="tx" style="text-align:left" data-id="${j.id}"><b>${esc(h.first)} t’invite</b><small>${interdit(j)||esc(j.title)+' · '+short(j)}</small></button><button class="rnd press" style="background:var(--sheet);width:48px;height:48px" data-non="${t.id}" aria-label="Refuser">${icon('x')}</button>${interdit(j)?'':`<button class="ck press" style="width:48px;height:48px" data-oui="${t.id}" aria-label="Accepter">${icon('check')}</button>`}</div>`};
 function bindInvites(v){$$('[data-non]',v).forEach(b=>b.onclick=()=>{const t=st.teams[b.dataset.non];t.seats=t.seats.filter(s=>s.k!==meK());st.invites=st.invites.filter(i=>i!==t.id);save();snd.drop();refresh()});
   $$('[data-oui]',v).forEach(b=>b.onclick=()=>{const t=st.teams[b.dataset.oui],j=job(t.job);conflict(j,()=>{t.seats.find(s=>s.k===meK()).s='yes';st.invites=st.invites.filter(i=>i!==t.id);st.apps[j.id]='like';delete st.out[j.id];save();b.classList.add('ok');gulp(b,.4);const r=rect(b);burst(r.cx,r.cy,{n:20,r:70,colors:[T(j).c,'#FFC93D','#0E8463'],shapes:BITS});snd.pop();buzz([10,30,10]);

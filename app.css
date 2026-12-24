@@ -191,3 +191,8 @@ button.stat{position:relative}.row em{display:block;font-style:normal;font-size:
 /* boutons d'une fiche : l'action, puis dessous le renoncement */.foot.col{box-shadow:0 14px 0 var(--sheet);flex-direction:column;gap:4px;padding-bottom:calc(var(--sb) + 14px)}.foot.col>div{display:flex;gap:10px}.foot.col .bye{margin:0;height:46px;font-size:15px;color:var(--mute)}.foot.col .bye .ic{width:20px;height:20px}@media(max-width:350px){.foot.col>div{gap:7px}}
 /* petit écran : la place au texte */@media(max-width:400px){.foot #tab .ic{display:none}.foot #tab,.foot #send{font-size:15px}}
 #ex input:focus-visible{outline:none}
+
+/* jour où une mission est disponible : un point sous le chiffre */
+.dy.di:after,.sem-g .di:after{content:"";position:absolute;left:50%;bottom:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent);z-index:17;pointer-events:none}
+.sem-g .di:after{bottom:1px;width:5px;height:5px;margin-left:-2.5px;transform:var(--t);opacity:calc(var(--p,1)*var(--o,1))}
+@media(max-height:720px){.dy.di:after{bottom:3px;width:5px;height:5px;margin-left:-2.5px}}

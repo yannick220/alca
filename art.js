@@ -1,7 +1,7 @@
 /* Illustrations d'Alca : une par métier, servie sous cloche */
 const TR={salle:{c:'#D3061C',n:'Service'},cuisine:{c:'#F59A00',n:'Cuisine'},bar:{c:'#7A2FA0',n:'Bar'},matin:{c:'#F0623B',n:'Petit-déj'},plonge:{c:'#1787D8',n:'Plonge'},accueil:{c:'#0E8463',n:'Accueil'},patisserie:{c:'#E0457B',n:'Pâtisserie'},vin:{c:'#8A1538',n:'Sommellerie'},mer:{c:'#0F7C9E',n:'Écailler'},grill:{c:'#C2410C',n:'Grill'},pizza:{c:'#2F855A',n:'Pizza'},glace:{c:'#3B9FB8',n:'Glacier'},etages:{c:'#4C5FD5',n:'Étages'},vestiaire:{c:'#4A4458',n:'Vestiaire'}};
 const OBJ={patisserie:1,vin:1,mer:1,grill:1,pizza:1,glace:1,etages:1,vestiaire:1,salle:1,cuisine:1,bar:1,matin:1,plonge:1,accueil:1,runner:1};
-const scene=(k,art,fit='',col='')=>`<span class="v3 ${fit}" aria-hidden="true"><i class="bl"></i><i class="bl b2"></i><span class="v3i">${K.img('assiette',{c:'pt'})}${K.img(art||k,{a:art||k,c:'ob'})}<span class="pfs">${'<img class="pf" alt="" src="img/vapeur.webp">'.repeat(3)}</span>${K.img('cloche',{c:'cl'})}</span></span>`;
+const scene=(k,art,fit='')=>`<span class="v3 ${fit}" aria-hidden="true"><i class="bl"></i><i class="bl b2"></i><span class="v3i">${K.img('assiette',{c:'pt'})}${K.img(art||k,{a:art||k,c:'ob'})}<span class="pfs">${'<img class="pf" alt="" src="img/vapeur.webp">'.repeat(3)}</span>${K.img('cloche',{c:'cl'})}</span></span>`;
 const mini=(k,art)=>`<img class="mi" alt="" draggable="false" src="img/${art||k}-mini.webp">`;
 /* le plat seul, pour les grands moments et les écrans vides */
 const dish=(k,art,open)=>`<div class="dish ${open?'open':''}">${scene(k,art,'di')}</div>`;

@@ -192,7 +192,8 @@ button.stat{position:relative}.row em{display:block;font-style:normal;font-size:
 /* petit écran : la place au texte */@media(max-width:400px){.foot #tab .ic{display:none}.foot #tab,.foot #send{font-size:15px}}
 #ex input:focus-visible{outline:none}
 
-/* jour où une mission est disponible : un point sous le chiffre */
-.dy.di:after,.sem-g .di:after{content:"";position:absolute;left:50%;bottom:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent);z-index:17;pointer-events:none}
-.sem-g .di:after{bottom:1px;width:5px;height:5px;margin-left:-2.5px;transform:var(--t);opacity:calc(var(--p,1)*var(--o,1))}
-@media(max-height:720px){.dy.di:after{bottom:3px;width:5px;height:5px;margin-left:-2.5px}}
+/* jour où une mission est disponible : un point par couleur d'annonce, sous le chiffre */
+.pts{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:3px;z-index:17;pointer-events:none}.dy .pts i,.sem-g .pts i{display:block;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.sem-g .pts{bottom:1px;transform:var(--t);opacity:calc(var(--p,1)*var(--o,1))}.sem-g .pts i{width:5px;height:5px}
+@media(max-height:720px){.rail .dy .pts{bottom:3px;gap:2px}.rail .dy .pts i{display:block;width:5px;height:5px}}
+.row.d2{gap:8px;padding-left:10px;padding-right:10px}.row.d2 .dot{width:46px;height:46px}.row.d2 .rnd,.row.d2 .btn.sm{width:46px;height:46px;min-width:0;padding:0;flex:none}.row.d2 .tx b{font-size:15.5px;letter-spacing:-.04em}
